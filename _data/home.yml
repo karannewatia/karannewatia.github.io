@@ -3,6 +3,17 @@
 
 role: Software Engineer at Google
 tagline: Distributed systems · Databases · Privacy · Applied cryptography
+headline: I build fast, fault-tolerant, and private systems at scale.
+
+highlights:
+  - value: 2×
+    label: SOSP papers
+  - value: "5"
+    label: peer-reviewed papers
+  - value: "1"
+    label: patent pending
+  - value: "4"
+    label: industry internships
 
 links:
   - label: Email

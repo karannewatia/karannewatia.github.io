@@ -5,201 +5,310 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ site.author.name }} · {{ d.role }}</title>
-  <meta name="description" content="{{ site.author.name }} is a {{ d.role | downcase | replace: 'google', 'Google' }} working on distributed systems, databases, privacy, and applied cryptography.">
+  <meta name="description" content="{{ site.author.name }}: {{ d.role }}. {{ d.headline }}">
   <meta property="og:title" content="{{ site.author.name }}">
-  <meta property="og:description" content="{{ d.role }}. {{ d.tagline }}">
+  <meta property="og:description" content="{{ d.role }}. {{ d.headline }}">
   <meta property="og:image" content="{{ site.url }}/images/profile.png">
-  <link rel="icon" type="image/png" href="{{ '/images/profile.png' | relative_url }}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d7a6f'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='30' font-weight='600' fill='white'%3EKN%3C/text%3E%3C/svg%3E">
   <meta name="color-scheme" content="light dark">
   <script>
-    /* Set the theme before first paint to avoid a flash. */
+    /* Theme before first paint (no flash); enable reveal animations only when JS runs. */
     (function () {
-      var t = null;
+      var t = null, root = document.documentElement;
       try { t = localStorage.getItem('theme'); } catch (e) {}
       if (t !== 'light' && t !== 'dark') {
         t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       }
-      document.documentElement.setAttribute('data-theme', t);
+      root.setAttribute('data-theme', t);
+      root.classList.add('js');
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #fbfbf9;
+      --bg: #f8f7f3;
+      --bg-2: #f1efe8;
       --surface: #ffffff;
-      --text: #1b1d21;
-      --muted: #5d6470;
-      --faint: #8a909a;
-      --border: #e6e6e1;
-      --accent: #1f5fbf;
-      --accent-soft: #e8f0fc;
+      --text: #16181d;
+      --muted: #575d68;
+      --faint: #8b909a;
+      --border: #e5e2d9;
+      --accent: #0d7a6f;
+      --accent-2: #3b5bdb;
+      --accent-soft: rgba(13, 122, 111, .09);
       --award: #9a5b00;
-      --award-soft: #fdf1dc;
-      --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 1px 3px rgba(16, 24, 40, .06);
+      --award-soft: #fbefd9;
+      --dot: rgba(22, 24, 29, .07);
+      --glow: rgba(13, 122, 111, .14);
+      --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 4px 16px rgba(16, 24, 40, .05);
+      --serif: Newsreader, Georgia, "Times New Roman", serif;
+      --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
     [data-theme="dark"] {
-      --bg: #0f1115;
-      --surface: #171a21;
-      --text: #e7e9ee;
-      --muted: #a3a9b5;
-      --faint: #767d8a;
-      --border: #262a33;
-      --accent: #7fb0ff;
-      --accent-soft: #1a2a45;
+      --bg: #0c0e12;
+      --bg-2: #11141a;
+      --surface: #14181f;
+      --text: #e9ebf0;
+      --muted: #a2a9b6;
+      --faint: #6f7785;
+      --border: #232833;
+      --accent: #4fd1bd;
+      --accent-2: #8aa4ff;
+      --accent-soft: rgba(79, 209, 189, .1);
       --award: #f2b85c;
-      --award-soft: #3a2a10;
-      --shadow: none;
+      --award-soft: rgba(242, 184, 92, .12);
+      --dot: rgba(255, 255, 255, .06);
+      --glow: rgba(79, 209, 189, .12);
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     body {
-      margin: 0; background: var(--bg); color: var(--text);
-      font: 16px/1.65 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color .2s ease, color .2s ease;
+      margin: 0; background: var(--bg); color: var(--text); position: relative;
+      font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    /* dot grid + soft glow behind the top of the page */
+    body::before {
+      content: ""; position: absolute; inset: 0 0 auto 0; height: 760px; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(600px 340px at 78% 8%, var(--glow), transparent 70%),
+        radial-gradient(circle, var(--dot) 1px, transparent 1.2px) 0 0 / 22px 22px;
+      -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+              mask-image: linear-gradient(to bottom, #000 40%, transparent);
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; text-underline-offset: 3px; }
     strong { font-weight: 600; }
+    ::selection { background: var(--accent); color: var(--bg); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    kbd { font: 500 11px/1 var(--mono); padding: 2px 6px; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 5px; background: var(--surface); color: var(--muted); }
 
     /* ---------- top bar ---------- */
     .topbar {
-      position: sticky; top: 0; z-index: 10;
-      background: color-mix(in srgb, var(--bg) 85%, transparent);
-      backdrop-filter: saturate(160%) blur(10px); -webkit-backdrop-filter: saturate(160%) blur(10px);
-      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 20;
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      backdrop-filter: saturate(170%) blur(12px); -webkit-backdrop-filter: saturate(170%) blur(12px);
+      border-bottom: 1px solid transparent; transition: border-color .2s ease;
     }
+    .topbar.scrolled { border-bottom-color: var(--border); }
     .topbar-inner {
-      max-width: 1100px; margin: 0 auto; padding: 12px 28px;
+      max-width: 1120px; margin: 0 auto; padding: 14px 28px;
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .brand { font-weight: 600; color: var(--text); letter-spacing: -.01em; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: var(--text); letter-spacing: -.01em; }
     .brand:hover { text-decoration: none; }
-    nav.sections { display: flex; gap: 22px; font-size: 14px; }
-    nav.sections a { color: var(--muted); }
-    nav.sections a:hover { color: var(--text); text-decoration: none; }
-    .theme-toggle {
-      display: inline-grid; place-items: center; width: 36px; height: 36px;
-      border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
-      color: var(--text); cursor: pointer; transition: border-color .15s ease;
+    .brand .mark {
+      display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px;
+      background: var(--accent); color: var(--bg); font: 600 13px/1 var(--serif); letter-spacing: .02em;
     }
-    .theme-toggle:hover { border-color: var(--faint); }
+    nav.sections { display: flex; gap: 4px; font-size: 14px; }
+    nav.sections a { color: var(--muted); padding: 6px 12px; border-radius: 8px; transition: color .15s, background-color .15s; }
+    nav.sections a:hover { color: var(--text); background: var(--accent-soft); text-decoration: none; }
+    nav.sections a.active { color: var(--accent); background: var(--accent-soft); }
+    .theme-toggle {
+      display: inline-grid; place-items: center; width: 38px; height: 38px;
+      border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); cursor: pointer; transition: border-color .15s, transform .15s;
+    }
+    .theme-toggle:hover { border-color: var(--accent); transform: rotate(-12deg); }
     .theme-toggle svg { width: 18px; height: 18px; }
     [data-theme="light"] .icon-sun, [data-theme="dark"] .icon-moon { display: none; }
 
     /* ---------- layout ---------- */
     .wrap {
-      max-width: 1100px; margin: 0 auto; padding: 48px 28px 32px;
-      display: grid; grid-template-columns: 270px 1fr; gap: 64px;
+      max-width: 1120px; margin: 0 auto; padding: 56px 28px 40px;
+      display: grid; grid-template-columns: 260px 1fr; gap: 72px;
     }
-    aside.profile { position: sticky; top: 96px; align-self: start; }
+    aside.profile { position: sticky; top: 104px; align-self: start; }
+    .avatar-ring {
+      width: 176px; height: 176px; border-radius: 50%; padding: 4px;
+      background: conic-gradient(from 210deg, var(--accent), var(--accent-2), var(--accent));
+      box-shadow: var(--shadow);
+    }
     .avatar {
-      width: 168px; height: 168px; border-radius: 50%; object-fit: cover; object-position: 50% 28%;
-      border: 1px solid var(--border); box-shadow: var(--shadow); display: block;
+      width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 28%;
+      border: 4px solid var(--bg); display: block; background: var(--bg-2);
     }
     .profile h1 {
-      font-family: Newsreader, Georgia, serif; font-weight: 600;
-      font-size: 34px; line-height: 1.15; letter-spacing: -.01em; margin: 22px 0 6px;
+      font-family: var(--serif); font-weight: 600;
+      font-size: 34px; line-height: 1.1; letter-spacing: -.015em; margin: 24px 0 8px;
     }
-    .profile .role { margin: 0; font-weight: 500; }
-    .profile .tagline { margin: 6px 0 20px; color: var(--muted); font-size: 14px; line-height: 1.5; }
-    .links { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+    .profile .role {
+      margin: 0; display: inline-flex; align-items: center; gap: 8px;
+      font-size: 14.5px; font-weight: 500;
+    }
+    .profile .role::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft); flex: none;
+    }
+    .profile .tagline { margin: 10px 0 22px; color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+    .links { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
     .links a {
-      display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14.5px;
-      padding: 4px 0;
+      display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px;
+      padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
+      transition: color .15s, border-color .15s, transform .15s;
     }
-    .links a:hover { color: var(--accent); text-decoration: none; }
-    .links svg { width: 17px; height: 17px; flex: none; }
+    .links a:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; transform: translateX(3px); }
+    .links svg { width: 16px; height: 16px; flex: none; }
+    .links .arrow { margin-left: auto; opacity: 0; transition: opacity .15s; font-size: 13px; }
+    .links a:hover .arrow { opacity: 1; }
+
+    /* ---------- hero ---------- */
+    .hero { margin-bottom: 72px; }
+    .eyebrow {
+      font: 500 12.5px/1 var(--mono); color: var(--accent); letter-spacing: .04em;
+      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px;
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+    .headline {
+      font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 4.4vw, 48px);
+      line-height: 1.1; letter-spacing: -.02em; margin: 0 0 26px; max-width: 20ch;
+    }
+    .headline em {
+      font-style: italic; font-weight: 400;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .bio p { margin: 0 0 14px; font-size: 17px; color: var(--muted); max-width: 64ch; }
+    .bio p strong { color: var(--text); }
+    .bio p:last-child { margin-bottom: 0; }
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 34px;
+      border: 1px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .stat { padding: 18px 20px; }
+    .stat + .stat { border-left: 1px solid var(--border); }
+    .stat .v { font: 500 30px/1.1 var(--serif); letter-spacing: -.01em; color: var(--text); }
+    .stat .l { font: 400 12px/1.4 var(--mono); color: var(--faint); margin-top: 6px; }
 
     /* ---------- sections ---------- */
-    main section { margin-bottom: 56px; }
+    main section { margin-bottom: 72px; }
     main h2 {
-      font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-      color: var(--faint); margin: 0 0 20px; display: flex; align-items: center; gap: 14px;
+      display: flex; align-items: baseline; gap: 14px; margin: 0 0 26px;
+      font: 500 26px/1.2 var(--serif); letter-spacing: -.01em;
     }
-    main h2::after { content: ""; flex: 1; height: 1px; background: var(--border); }
-    .bio p { margin: 0 0 14px; font-size: 17px; }
-    .bio p:last-child { margin-bottom: 0; }
+    main h2 .num { font: 500 12.5px/1 var(--mono); color: var(--accent); letter-spacing: .04em; }
+    main h2::after { content: ""; flex: 1; height: 1px; background: var(--border); transform: translateY(-6px); }
 
-    .item { display: grid; grid-template-columns: 1fr auto; column-gap: 20px; padding: 0 0 22px; }
-    .item:last-child { padding-bottom: 0; }
-    .item .head { font-weight: 600; }
-    .item .head .sub { font-weight: 400; color: var(--muted); }
-    .item .when { color: var(--faint); font-size: 14px; white-space: nowrap; text-align: right; }
-    .item .desc { grid-column: 1 / -1; color: var(--muted); font-size: 15px; margin-top: 3px; }
+    /* timeline */
+    .timeline { position: relative; padding-left: 26px; }
+    .timeline::before {
+      content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 1px;
+      background: linear-gradient(to bottom, var(--accent), var(--border) 30%);
+    }
+    .t-item { position: relative; padding: 0 0 28px; }
+    .t-item:last-child { padding-bottom: 0; }
+    .t-item::before {
+      content: ""; position: absolute; left: -26px; top: 7px; width: 11px; height: 11px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--faint);
+    }
+    .t-item.current::before { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+    .t-head { display: flex; justify-content: space-between; gap: 6px 20px; align-items: baseline; flex-wrap: wrap; }
+    .t-org { font-weight: 600; font-size: 16.5px; }
+    .t-role { color: var(--muted); font-weight: 400; }
+    .when { font: 400 12.5px/1.4 var(--mono); color: var(--faint); white-space: nowrap; }
+    .t-desc { color: var(--muted); font-size: 15px; margin-top: 4px; max-width: 66ch; }
 
-
-    .pub { display: grid; grid-template-columns: 128px 1fr; gap: 18px; padding: 0 0 22px; }
-    .pub:last-child { padding-bottom: 0; }
+    /* publications */
+    .pub {
+      display: grid; grid-template-columns: 132px 1fr; gap: 20px;
+      padding: 16px 18px; margin: 0 -18px; border-radius: 14px; border: 1px solid transparent;
+      transition: background-color .2s, border-color .2s, box-shadow .2s;
+    }
+    .pub:hover { background: var(--surface); border-color: var(--border); box-shadow: var(--shadow); }
     .badge {
-      justify-self: start; align-self: start; margin-top: 2px;
-      font-size: 12px; font-weight: 600; letter-spacing: .01em; line-height: 1.3;
+      justify-self: start; align-self: start; margin-top: 3px;
+      font: 500 11.5px/1.35 var(--mono); letter-spacing: .01em;
       color: var(--accent); background: var(--accent-soft);
       padding: 4px 9px; border-radius: 7px;
     }
     .badge.muted { color: var(--muted); background: transparent; border: 1px solid var(--border); }
-    .pub .title { font-weight: 600; line-height: 1.4; }
+    .pub .title { font-weight: 600; line-height: 1.4; font-size: 16px; }
     .pub .title a { color: var(--text); }
-    .pub .title a:hover { color: var(--accent); }
-    .pub .authors { color: var(--muted); font-size: 15px; margin-top: 2px; }
+    .pub .title a:hover { color: var(--accent); text-decoration: none; }
+    .pub .title .ext { display: inline-block; margin-left: 5px; color: var(--faint); font-size: 13px; transition: transform .15s, color .15s; }
+    .pub:hover .title .ext { color: var(--accent); transform: translate(2px, -2px); }
+    .pub .authors { color: var(--muted); font-size: 14.5px; margin-top: 3px; }
     .pub .authors strong { color: var(--text); }
-    .pub .venue { color: var(--faint); font-size: 14px; font-style: italic; }
-    .pub .extras { margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pub .venue { color: var(--faint); font-size: 14px; font-style: italic; font-family: var(--serif); margin-top: 1px; }
     .award {
-      display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12.5px; font-weight: 600;
       color: var(--award); background: var(--award-soft); padding: 3px 9px; border-radius: 7px;
     }
     .award svg { width: 14px; height: 14px; }
-    .note { font-size: 13px; color: var(--faint); margin: 4px 0 0 146px; }
-    h3.sub-h { font-size: 15px; font-weight: 600; margin: 34px 0 16px; color: var(--muted); }
+    .note { font: 400 12px/1 var(--mono); color: var(--faint); margin: 10px 0 0 152px; }
+    h3.sub-h { font: 500 12.5px/1 var(--mono); color: var(--faint); letter-spacing: .04em; text-transform: uppercase; margin: 36px 0 6px; }
 
-    .simple { list-style: none; padding: 0; margin: 0; }
-    .simple li { display: flex; justify-content: space-between; gap: 20px; padding: 7px 0; border-bottom: 1px dashed var(--border); font-size: 15px; }
-    .simple li:last-child { border-bottom: 0; }
-    .simple .when { color: var(--faint); font-size: 14px; white-space: nowrap; }
+    .simple { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); overflow: hidden; }
+    .simple li { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 13px 18px; font-size: 15px; }
+    .simple li + li { border-top: 1px solid var(--border); }
     .simple .where { color: var(--muted); }
 
+    .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .edu-card { border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; background: var(--surface); }
+    .edu-card .school { font: 500 19px/1.25 var(--serif); }
+    .edu-card .degree { color: var(--muted); font-size: 14.5px; margin: 4px 0 10px; }
+
     footer.site {
-      max-width: 1100px; margin: 0 auto; padding: 24px 28px 48px; color: var(--faint); font-size: 13px;
-      border-top: 1px solid var(--border);
+      max-width: 1120px; margin: 0 auto; padding: 26px 28px 52px; color: var(--faint);
+      font: 400 12.5px/1.5 var(--mono); border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+
+    /* ---------- reveal on scroll ---------- */
+    .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition: none !important; }
     }
 
     /* ---------- responsive ---------- */
-    @media (max-width: 880px) {
+    @media (max-width: 920px) {
       nav.sections { display: none; }
-      .wrap { grid-template-columns: 1fr; gap: 40px; padding-top: 32px; }
+      .wrap { grid-template-columns: 1fr; gap: 48px; padding-top: 36px; }
       aside.profile { position: static; display: grid; grid-template-columns: auto 1fr; gap: 0 22px; align-items: center; }
-      .avatar { width: 112px; height: 112px; grid-row: span 3; }
+      .avatar-ring { width: 116px; height: 116px; grid-row: span 3; }
       .profile h1 { margin-top: 0; font-size: 28px; }
-      .links { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); margin-top: 18px; }
+      .links { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin-top: 20px; }
+      footer.site .kbd-hint { display: none; }
     }
-    @media (max-width: 560px) {
+    @media (max-width: 600px) {
       .wrap, .topbar-inner, footer.site { padding-left: 20px; padding-right: 20px; }
-      .pub { grid-template-columns: 1fr; gap: 6px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(3) { border-left: 0; }
+      .stat:nth-child(n+3) { border-top: 1px solid var(--border); }
+      .pub { grid-template-columns: 1fr; gap: 8px; margin: 0 -12px; padding: 14px 12px; }
       .note { margin-left: 0; }
-      .item { grid-template-columns: 1fr; }
-      .item .when { text-align: left; }
-      .simple li { flex-direction: column; gap: 0; }
+      .edu { grid-template-columns: 1fr; }
+      .simple li { flex-direction: column; gap: 2px; }
     }
     @media print {
-      .topbar, .theme-toggle { display: none; }
+      body::before, .topbar { display: none; }
       aside.profile { position: static; }
+      .js .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
 
-<header class="topbar">
+<header class="topbar" id="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="#top">{{ site.author.name }}</a>
+    <a class="brand" href="#top"><span class="mark">KN</span>{{ site.author.name }}</a>
     <nav class="sections" aria-label="Sections">
+      <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#publications">Publications</a>
       <a href="#teaching">Teaching</a>
+      <a href="#education">Education</a>
     </nav>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode (t)">
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
     </button>
@@ -208,7 +317,7 @@
 
 <div class="wrap" id="top">
   <aside class="profile">
-    <img class="avatar" src="{{ '/images/profile.png' | relative_url }}" alt="Photo of {{ site.author.name }}">
+    <div class="avatar-ring"><img class="avatar" src="{{ '/images/profile.png' | relative_url }}" alt="Photo of {{ site.author.name }}"></div>
     <h1>{{ site.author.name }}</h1>
     <p class="role">{{ d.role }}</p>
     <p class="tagline">{{ d.tagline }}</p>
@@ -220,43 +329,51 @@
         {%- when 'scholar' -%}<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6.8 9.6V16c0 1.9 3 4 6.8 4s6.8-2.1 6.8-4v-3.4L12 16.3l-6.8-3.7z"/></svg>
         {%- when 'linkedin' -%}<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.84-2.05 3.79-2.05 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4V9z"/></svg>
         {%- when 'github' -%}<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
-        {%- when 'file' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+
         {%- endcase -%}
-        <span>{{ l.label }}</span></a></li>
+        <span>{{ l.label }}</span><span class="arrow" aria-hidden="true">↗</span></a></li>
       {%- endfor %}
     </ul>
   </aside>
 
   <main>
-    <section class="bio" id="about">
-      <h2>About</h2>
-      {{ content }}
-    </section>
-
-    <section id="experience">
-      <h2>Experience</h2>
-      {%- for e in d.experience %}
-      <div class="item">
-        <div class="head">{{ e.org }} <span class="sub">· {{ e.role }}</span></div>
-        <div class="when">{{ e.dates }}</div>
-        <div class="desc">{{ e.desc }}</div>
+    <section class="hero" id="about">
+      <div class="eyebrow">Distributed systems engineer</div>
+      <p class="headline">{{ d.headline | replace: "fast, fault-tolerant, and private", "<em>fast, fault&#8209;tolerant, and private</em>" }}</p>
+      <div class="bio">{{ content }}</div>
+      <div class="stats">
+        {%- for h in d.highlights %}
+        <div class="stat"><div class="v">{{ h.value }}</div><div class="l">{{ h.label }}</div></div>
+        {%- endfor %}
       </div>
-      {%- endfor %}
     </section>
 
-    <section id="publications">
-      <h2>Publications</h2>
+    <section id="experience" class="reveal">
+      <h2><span class="num">01</span>Experience</h2>
+      <div class="timeline">
+        {%- for e in d.experience %}
+        <div class="t-item{% if forloop.first %} current{% endif %}">
+          <div class="t-head">
+            <div><span class="t-org">{{ e.org }}</span> <span class="t-role">· {{ e.role }}</span></div>
+            <div class="when">{{ e.dates }}</div>
+          </div>
+          <div class="t-desc">{{ e.desc }}</div>
+        </div>
+        {%- endfor %}
+      </div>
+    </section>
+
+    <section id="publications" class="reveal">
+      <h2><span class="num">02</span>Publications</h2>
       {%- for p in d.publications %}
       <div class="pub">
         <span class="badge">{{ p.venue }}</span>
         <div>
-          <div class="title">{% if p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</div>
+          <div class="title">{% if p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.title }}<span class="ext" aria-hidden="true">↗</span></a>{% else %}{{ p.title }}{% endif %}</div>
           <div class="authors">{{ p.authors | replace: "Karan Newatia", "<strong>Karan Newatia</strong>" }}</div>
           <div class="venue">{{ p.full_venue }}</div>
           {%- if p.award %}
-          <div class="extras">
-            {%- if p.award %}<span class="award"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.2 13 7 22l5-3 5 3-1.2-9"/></svg>{{ p.award }}</span>{% endif %}
-          </div>
+          <span class="award"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.2 13 7 22l5-3 5 3-1.2-9"/></svg>{{ p.award }}</span>
           {%- endif %}
         </div>
       </div>
@@ -276,8 +393,8 @@
       {%- endfor %}
     </section>
 
-    <section id="teaching">
-      <h2>Teaching &amp; Service</h2>
+    <section id="teaching" class="reveal">
+      <h2><span class="num">03</span>Teaching &amp; Service</h2>
       <ul class="simple">
         {%- for t in d.teaching %}
         <li><span>{{ t.what }} <span class="where">· {{ t.where }}</span></span><span class="when">{{ t.when }}</span></li>
@@ -288,30 +405,61 @@
       </ul>
     </section>
 
-    <section id="education">
-      <h2>Education</h2>
-      {%- for e in d.education %}
-      <div class="item">
-        <div class="head">{{ e.school }} <span class="sub">· {{ e.degree }}</span></div>
-        <div class="when">{{ e.when }}</div>
+    <section id="education" class="reveal">
+      <h2><span class="num">04</span>Education</h2>
+      <div class="edu">
+        {%- for e in d.education %}
+        <div class="edu-card">
+          <div class="school">{{ e.school }}</div>
+          <div class="degree">{{ e.degree }}</div>
+          <div class="when">{{ e.when }}</div>
+        </div>
+        {%- endfor %}
       </div>
-      {%- endfor %}
     </section>
   </main>
 </div>
 
 <footer class="site">
-  © {{ site.time | date: "%Y" }} {{ site.author.name }}
+  <span>© {{ site.time | date: "%Y" }} {{ site.author.name }}</span>
+  <span class="kbd-hint">Press <kbd>t</kbd> to toggle theme</span>
 </footer>
 
 <script>
   (function () {
-    var btn = document.getElementById('theme-toggle');
-    btn.addEventListener('click', function () {
-      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
+    var root = document.documentElement;
+    function toggle() {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
+    }
+    document.getElementById('theme-toggle').addEventListener('click', toggle);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 't' && !e.metaKey && !e.ctrlKey && !e.altKey && !/input|textarea|select/i.test(e.target.tagName)) toggle();
     });
+
+    var bar = document.getElementById('topbar');
+    function onScroll() { bar.classList.toggle('scrolled', window.scrollY > 8); }
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    var reveals = document.querySelectorAll('.reveal');
+    var links = document.querySelectorAll('nav.sections a');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      reveals.forEach(function (el) { io.observe(el); });
+
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id); });
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      document.querySelectorAll('main section[id]').forEach(function (s) { spy.observe(s); });
+    } else {
+      reveals.forEach(function (el) { el.classList.add('in'); });
+    }
   })();
 </script>
 </body>
