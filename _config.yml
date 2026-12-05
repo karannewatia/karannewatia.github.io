@@ -10,7 +10,7 @@ locale                   : "en-US"
 title                    : "Karan Newatia"
 title_separator          : "-"
 name                     : &name "Karan Newatia"
-description              : &description "personal description"
+description              : &description "Karan Newatia: software engineer at Google working on distributed systems, databases, privacy, and applied cryptography."
 url                      : https://karannewatia.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "academicpages/academicpages.github.io"
@@ -82,11 +82,11 @@ analytics:
 author:
   name             : "Karan Newatia"
   avatar           : "profile.png"
-  bio              : "University of Pennsylvania"
-  location         : "Philadelphia, PA"
+  bio              : "Software Engineer at Google"
+  location         : "Kirkland, WA"
   employer         :
   googlescholar    : "https://scholar.google.com/citations?user=jsmVIsMAAAAJ&hl=en&oi=ao"
-  email            : "knewatia@engineering.upenn.edu"
+  email            : "karan.newatia333@gmail.com"
   uri              :
   bitbucket        :
   codepen          :
