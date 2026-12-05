@@ -1,5 +1,5 @@
 # Content for the home page (_layouts/home.html).
-# Edit this file to update experience, research, publications, etc.
+# Edit this file to update experience, publications, teaching, etc.
 
 role: Software Engineer at Google
 tagline: Distributed systems · Databases · Privacy · Applied cryptography
@@ -17,21 +17,18 @@ links:
   - label: GitHub
     url: https://github.com/karannewatia
     icon: github
-  - label: CV
-    url: /files/CV_karan_newatia.pdf
-    icon: file
 
 experience:
   - org: Google
     role: Software Engineer
     place: Kirkland, WA
     dates: Sep 2026 – present
-    desc: Throughput and tail latency of Google Cloud Persistent Disk, the block storage behind Compute Engine and GKE.
+    desc: Improving throughput and tail latency of Google Cloud Persistent Disk, the block storage behind Compute Engine and GKE.
   - org: Meta
     role: PhD Software Engineering Intern, Systems & Infrastructure
     place: Bellevue, WA
     dates: Summer 2025
-    desc: Integrating Velox, Meta's open-source vectorized C++ execution engine, into XStream, Meta's terabyte-scale stream processing platform; reduced memory use of join workloads by 3x.
+    desc: Integrating Velox, Meta's open-source vectorized C++ execution engine, into XStream, Meta's terabyte-scale stream processing platform.
   - org: Microsoft Research
     role: Research Intern, Azure Research
     place: Cambridge, UK
@@ -46,25 +43,7 @@ experience:
     role: Research Intern, Data Systems
     place: Redmond, WA
     dates: Summer 2022
-    desc: Solver-in-the-loop resource placement for Database-as-a-Service clusters; 67% fewer resource violations and 4x lower placement latency than the prior state of the art (VLDB '24).
-
-research:
-  - title: Quasi-synchronous distributed systems
-    desc: >-
-      A new system model for data center networks that captures the efficiency and predictability
-      of synchronous systems while avoiding congestion and key impossibility results of the
-      asynchronous model. A state-machine replication protocol built on it achieves two orders of
-      magnitude higher throughput than the state of the art, with no tail latency and half as many
-      replicas for the same fault tolerance. We have also applied the model to distributed
-      transactions and secure multi-party computation.
-    papers: NINeS '26 · NSDI '27 (submitted) · USENIX Security '27 (submitted) · Patent pending
-  - title: Large-scale federated analytics with differential privacy
-    desc: >-
-      Systems that answer queries over sensitive data spread across millions or billions of user
-      devices, without the data ever leaving the devices unencrypted. Mycelium supports graph
-      queries; Arboretum automatically optimizes query plans; Nile extends this to continuous
-      streaming analytics.
-    papers: SOSP '21 · SOSP '23 · OSDI '27 (submitted)
+    desc: Solver-in-the-loop resource placement for Database-as-a-Service clusters (VLDB '24).
 
 publications:
   - venue: USENIX Security '26
@@ -72,50 +51,28 @@ publications:
     authors: Anubhav Baweja, Pratyush Mishra, Tushar Mopuri, Karan Newatia, and Steve Wang
     full_venue: 35th USENIX Security Symposium, 2026
     award: Distinguished Paper Award Runner-up
-    links:
-      - label: Paper
-        url: https://www.usenix.org/conference/usenixsecurity26/presentation/baweja
-      - label: ePrint
-        url: https://eprint.iacr.org/2024/1970
+    url: https://www.usenix.org/conference/usenixsecurity26/presentation/baweja
   - venue: NINeS '26
     title: Running Distributed Systems Like Clockwork
     authors: Karan Newatia, Robert Gifford, Qingjie Lu, Andreas Haeberlen, and Linh Thi Xuan Phan
     full_venue: 1st Conference on New Ideas in Networked Systems, 2026
+    url: https://drops.dagstuhl.de/entities/document/10.4230/OASIcs.NINeS.2026.26
   - venue: VLDB '24
     title: Solver-In-The-Loop Cluster Resource Management for Database-as-a-Service
     authors: Arnd König, Yi Shan, Karan Newatia, Luke Marshall, and Vivek Narasayya
     full_venue: 50th International Conference on Very Large Data Bases, 2024
-    links:
-      - label: PDF
-        url: https://www.vldb.org/pvldb/vol16/p4254-konig.pdf
+    url: https://www.vldb.org/pvldb/volumes/16/paper/Solver-In-The-Loop%20Cluster%20Resource%20Management%20for%20Database-as-a-Service
   - venue: SOSP '23
     title: "Arboretum: A Planner for Large-Scale Federated Analytics with Differential Privacy"
     authors: Elizabeth Margolin*, Karan Newatia*, Edo Roth, Tao Luo, and Andreas Haeberlen
     full_venue: 29th ACM Symposium on Operating Systems Principles, 2023
     note: "* co-first authors"
-    links:
-      - label: PDF
-        url: https://par.nsf.gov/servlets/purl/10497723
+    url: https://dl.acm.org/doi/10.1145/3600006.3624566
   - venue: SOSP '21
     title: "Mycelium: Large-Scale Distributed Graph Queries with Differential Privacy"
     authors: Edo Roth, Karan Newatia, Yiping Ma, Ke Zhong, Sebastian Angel, and Andreas Haeberlen
     full_venue: 28th ACM Symposium on Operating Systems Principles, 2021
-    links:
-      - label: DOI
-        url: https://doi.org/10.1145/3477132.3483585
-      - label: PDF
-        url: https://par.nsf.gov/servlets/purl/10312007
-
-submissions:
-  - venue: OSDI '27
-    title: "Nile: Large-Scale Federated Streaming Analytics with Differential Privacy"
-    authors: Karan Newatia, Qingjie Lu, and Andreas Haeberlen
-  - venue: NSDI '27
-    title: "MELT: A Distributed Transaction Protocol with All Four SNOW Properties"
-    authors: Karan Newatia, Qingjie Lu, and Andreas Haeberlen
-  - venue: USENIX Security '27
-    title: Quasi-Synchronous Multi-Party Computation
-    authors: Karan Newatia, Qingjie Lu, and Andreas Haeberlen
+    url: https://dl.acm.org/doi/10.1145/3477132.3483585
 
 patents:
   - title: Methods, Systems, and Computer Readable Media for Quasi-Synchronous State-Machine Replication
@@ -132,9 +89,6 @@ teaching:
   - what: Teaching Assistant, CIS 5050 Software Systems
     where: University of Pennsylvania
     when: Fall 2021
-  - what: Instructor, Code Afrique — taught introductory CS in Python to 450+ high school students
-    where: Ghana
-    when: Jan 2019
 
 service:
   - Artifact Evaluation Committee, OSDI '23

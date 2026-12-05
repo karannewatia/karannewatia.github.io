@@ -130,13 +130,6 @@
     .item .when { color: var(--faint); font-size: 14px; white-space: nowrap; text-align: right; }
     .item .desc { grid-column: 1 / -1; color: var(--muted); font-size: 15px; margin-top: 3px; }
 
-    .project {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 20px 22px; margin-bottom: 14px; box-shadow: var(--shadow);
-    }
-    .project h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
-    .project p { margin: 0; color: var(--muted); font-size: 15px; }
-    .project .meta { margin-top: 10px; font-size: 13px; color: var(--accent); font-weight: 500; }
 
     .pub { display: grid; grid-template-columns: 128px 1fr; gap: 18px; padding: 0 0 22px; }
     .pub:last-child { padding-bottom: 0; }
@@ -148,6 +141,8 @@
     }
     .badge.muted { color: var(--muted); background: transparent; border: 1px solid var(--border); }
     .pub .title { font-weight: 600; line-height: 1.4; }
+    .pub .title a { color: var(--text); }
+    .pub .title a:hover { color: var(--accent); }
     .pub .authors { color: var(--muted); font-size: 15px; margin-top: 2px; }
     .pub .authors strong { color: var(--text); }
     .pub .venue { color: var(--faint); font-size: 14px; font-style: italic; }
@@ -157,11 +152,6 @@
       color: var(--award); background: var(--award-soft); padding: 3px 9px; border-radius: 7px;
     }
     .award svg { width: 14px; height: 14px; }
-    .plink {
-      font-size: 13px; font-weight: 500; padding: 2px 9px; border-radius: 7px;
-      border: 1px solid var(--border); color: var(--muted);
-    }
-    .plink:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
     .note { font-size: 13px; color: var(--faint); margin: 4px 0 0 146px; }
     h3.sub-h { font-size: 15px; font-weight: 600; margin: 34px 0 16px; color: var(--muted); }
 
@@ -206,7 +196,6 @@
     <a class="brand" href="#top">{{ site.author.name }}</a>
     <nav class="sections" aria-label="Sections">
       <a href="#experience">Experience</a>
-      <a href="#research">Research</a>
       <a href="#publications">Publications</a>
       <a href="#teaching">Teaching</a>
     </nav>
@@ -255,47 +244,24 @@
       {%- endfor %}
     </section>
 
-    <section id="research">
-      <h2>Research</h2>
-      {%- for r in d.research %}
-      <div class="project">
-        <h3>{{ r.title }}</h3>
-        <p>{{ r.desc }}</p>
-        <div class="meta">{{ r.papers }}</div>
-      </div>
-      {%- endfor %}
-    </section>
-
     <section id="publications">
       <h2>Publications</h2>
       {%- for p in d.publications %}
       <div class="pub">
         <span class="badge">{{ p.venue }}</span>
         <div>
-          <div class="title">{{ p.title }}</div>
+          <div class="title">{% if p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</div>
           <div class="authors">{{ p.authors | replace: "Karan Newatia", "<strong>Karan Newatia</strong>" }}</div>
           <div class="venue">{{ p.full_venue }}</div>
-          {%- if p.award or p.links %}
+          {%- if p.award %}
           <div class="extras">
             {%- if p.award %}<span class="award"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.2 13 7 22l5-3 5 3-1.2-9"/></svg>{{ p.award }}</span>{% endif %}
-            {%- for l in p.links %}<a class="plink" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}
           </div>
           {%- endif %}
         </div>
       </div>
       {%- endfor %}
       <p class="note">* co-first authors</p>
-
-      <h3 class="sub-h">Under submission</h3>
-      {%- for p in d.submissions %}
-      <div class="pub">
-        <span class="badge muted">{{ p.venue }}</span>
-        <div>
-          <div class="title">{{ p.title }}</div>
-          <div class="authors">{{ p.authors | replace: "Karan Newatia", "<strong>Karan Newatia</strong>" }}</div>
-        </div>
-      </div>
-      {%- endfor %}
 
       <h3 class="sub-h">Patents</h3>
       {%- for p in d.patents %}
