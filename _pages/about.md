@@ -8,7 +8,7 @@ redirect_from:
   - /about.html
 ---
 
-I'm a software engineer at **Google**, where I work on improving the performance of Google Cloud Persistent Disk. My work spans distributed systems, databases, privacy, and applied cryptography.
+I'm a software engineer at **Google**, where I work on improving the performance of Google Cloud Persistent Disk. I build systems that are fast, fault-tolerant, and private at scale, and my work spans distributed systems, databases, privacy, and applied cryptography.
 
 I received my Ph.D. in computer science from the **University of Pennsylvania**, where I was co-advised by [Andreas Haeberlen](https://haeberlen.cis.upenn.edu/) and [Linh Thi Xuan Phan](https://www.cis.upenn.edu/~linhphan/). My research has appeared at SOSP, VLDB, and USENIX Security. Along the way I interned at Meta and at Microsoft Research.
 

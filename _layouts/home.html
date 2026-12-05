@@ -5,9 +5,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ site.author.name }} · {{ d.role }}</title>
-  <meta name="description" content="{{ site.author.name }}: {{ d.role }}. {{ d.headline }}">
+  <meta name="description" content="{{ site.author.name }}: {{ d.role }}. {{ d.tagline }}">
   <meta property="og:title" content="{{ site.author.name }}">
-  <meta property="og:description" content="{{ d.role }}. {{ d.headline }}">
+  <meta property="og:description" content="{{ d.role }}. {{ d.tagline }}">
   <meta property="og:image" content="{{ site.url }}/images/profile.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d7a6f'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='30' font-weight='600' fill='white'%3EKN%3C/text%3E%3C/svg%3E">
   <meta name="color-scheme" content="light dark">
@@ -159,32 +159,10 @@
 
     /* ---------- hero ---------- */
     .hero { margin-bottom: 72px; }
-    .eyebrow {
-      font: 500 12.5px/1 var(--mono); color: var(--accent); letter-spacing: .04em;
-      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px;
-    }
-    .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
-    .headline {
-      font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 4.4vw, 48px);
-      line-height: 1.1; letter-spacing: -.02em; margin: 0 0 26px; max-width: 20ch;
-    }
-    .headline em {
-      font-style: italic; font-weight: 400;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
     .bio p { margin: 0 0 14px; font-size: 17px; color: var(--muted); max-width: 64ch; }
+    .bio p:first-child { font: 400 23px/1.45 var(--serif); color: var(--text); letter-spacing: -.005em; margin-bottom: 20px; }
     .bio p strong { color: var(--text); }
     .bio p:last-child { margin-bottom: 0; }
-    .stats {
-      display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 34px;
-      border: 1px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-    .stat { padding: 18px 20px; }
-    .stat + .stat { border-left: 1px solid var(--border); }
-    .stat .v { font: 500 30px/1.1 var(--serif); letter-spacing: -.01em; color: var(--text); }
-    .stat .l { font: 400 12px/1.4 var(--mono); color: var(--faint); margin-top: 6px; }
 
     /* ---------- sections ---------- */
     main section { margin-bottom: 72px; }
@@ -281,9 +259,6 @@
     }
     @media (max-width: 600px) {
       .wrap, .topbar-inner, footer.site { padding-left: 20px; padding-right: 20px; }
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      .stat:nth-child(3) { border-left: 0; }
-      .stat:nth-child(n+3) { border-top: 1px solid var(--border); }
       .pub { grid-template-columns: 1fr; gap: 8px; margin: 0 -12px; padding: 14px 12px; }
       .note { margin-left: 0; }
       .edu { grid-template-columns: 1fr; }
@@ -338,14 +313,7 @@
 
   <main>
     <section class="hero" id="about">
-      <div class="eyebrow">Distributed systems engineer</div>
-      <p class="headline">{{ d.headline | replace: "fast, fault-tolerant, and private", "<em>fast, fault&#8209;tolerant, and private</em>" }}</p>
       <div class="bio">{{ content }}</div>
-      <div class="stats">
-        {%- for h in d.highlights %}
-        <div class="stat"><div class="v">{{ h.value }}</div><div class="l">{{ h.label }}</div></div>
-        {%- endfor %}
-      </div>
     </section>
 
     <section id="experience" class="reveal">
